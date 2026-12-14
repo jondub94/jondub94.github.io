@@ -41,6 +41,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 "IBM Plex Sa
 .mono,h1,h2,.bar{font-family:"JetBrains Mono",ui-monospace,monospace}
 a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.glitch #main,.glitch #side,.glitch .top{animation:gl .36s steps(1,end);text-shadow:2px 0 rgba(255,0,80,.75),-2px 0 rgba(0,240,255,.75)}
+@keyframes gl{0%{transform:translate(0);clip-path:inset(0)}15%{transform:translate(-4px,1px) skewX(-6deg);clip-path:inset(8% 0 40% 0)}30%{transform:translate(4px,-1px);clip-path:inset(55% 0 6% 0);opacity:.75}45%{transform:translate(-2px,0) skewX(4deg);clip-path:inset(0 0 72% 0)}60%{transform:translate(3px,2px);clip-path:inset(30% 0 22% 0);opacity:1}75%{transform:translate(-1px,-1px);clip-path:inset(70% 0 0 0)}90%{transform:translate(1px,0);clip-path:inset(0)}100%{transform:none;clip-path:inset(0)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -263,7 +265,7 @@ function render(){const L=root.lang==='en'?'en':'sv',c=D[L];
  document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===root.dataset.mode));}
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-$('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;root.lang=b.dataset.l;save('cv-lang',root.lang);history.replaceState(null,'','?lang='+root.lang);render()});
+$('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.l===root.lang)return;root.lang=b.dataset.l;save('cv-lang',root.lang);history.replaceState(null,'','?lang='+root.lang);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return render();clearTimeout(window._gr);clearTimeout(window._gt);root.classList.remove('glitch');void root.offsetWidth;root.classList.add('glitch');window._gr=setTimeout(render,180);window._gt=setTimeout(()=>root.classList.remove('glitch'),380)});
 $('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(root.dataset.mode!==b.dataset.m){const w=document.querySelector('.win');w.classList.remove('sw');void w.offsetWidth;w.classList.add('sw')}root.dataset.mode=b.dataset.m;save('cv-mode',b.dataset.m);render()});
 $('bPdf').addEventListener('click',()=>window.print());
 addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=false));
