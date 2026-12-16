@@ -25,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
 {let m='dark',l='sv';try{m=localStorage.getItem('cv-mode')||m;l=localStorage.getItem('cv-lang')||l}catch(e){}
-const q=new URLSearchParams(location.search).get('lang'),h=location.hash.slice(1);if(q==='en'||q==='sv')l=q;else if(h==='en'||h==='sv')l=h;
+const q=new URLSearchParams(location.search).get('lang'),h=location.hash.slice(1);const ok=['sv','en','sv-x-enkel'];if(ok.includes(q))l=q;else if(ok.includes(h))l=h;
 document.documentElement.dataset.mode=m;document.documentElement.lang=l}
 </script>
 <style>
@@ -58,7 +58,7 @@ html[data-mode=light] .seg button[aria-pressed=true]{color:#fff}
 <div class="bar" role="toolbar" aria-label="Settings">
   <div class="seg"><button id="bPdf" aria-pressed="false">⇩ PDF</button></div>
   <div class="seg"><button id="bAll" aria-pressed="false">[+] Visa allt</button></div>
-  <div class="seg" id="langs"><button data-l="sv" aria-pressed="false">SV</button><button data-l="en" aria-pressed="false">EN</button></div>
+  <div class="seg" id="langs"><button data-l="sv" aria-pressed="false">SV</button><button data-l="en" aria-pressed="false">EN</button><button data-l="sv-x-enkel" aria-pressed="false" title="Enklare version utan IT-jargong">ENKEL</button></div>
   <div class="seg" id="modes"><button data-m="light" aria-pressed="false" id="bLight">☀ Ljust</button><button data-m="dark" aria-pressed="false" id="bDark">☾ Mörkt</button></div>
 </div>
 
@@ -241,6 +241,16 @@ proj:[["D.U.B.A.R.","Diagnostic Utility Before Admin Resolution","dubar","A USB 
 note:"# Both are personal spare-time projects built with AI-assisted development: I came up with the ideas, requirements and design, directed the work with Claude, reviewed the code, and tested and debugged everything on real hardware.",
 other:[["Media production"," · BUP, Mechanic Eye, Massa Media, BAIK. Filming and editing to brief and schedule."]]}};
 
+D['sv-x-enkel']={...D.sv,
+role:"IT-SUPPORT · JAG HJÄLPER FOLK NÄR DATORN KRÅNGLAR",
+hint:"# det här är en enklare version av mitt CV, utan krånglig IT-jargong. Klicka på saker med ▸ för att läsa mer",
+side:[D.sv.side[0],D.sv.side[1],["VAD JAG KAN","plus",[["Hjälpa folk när datorn krånglar","Jag tar reda på vad som är fel innan jag ändrar något, och förklarar vad jag gör så att det går att förstå."],["Sköta konton och inloggningar","Skapa och ta bort användare, ge rätt behörigheter och se till att alla loggar in säkert, till exempel med en extra kod i mobilen."],["Hålla datorer uppdaterade och skyddade","Se till att företagets datorer har rätt program, uppdateringar och virusskydd."],["Felsöka internet och nätverk","Steg för steg, från sladden hela vägen ut till internet, tills jag hittar var det tar stopp."],["Skriva instruktioner","Rutiner och manualer så att andra kan göra samma sak efter mig, även de som inte är tekniska."],"Förklara krångliga saker på ett enkelt sätt"]],["PROGRAM OCH SYSTEM","plus",[["Microsoft 365 och Google Workspace","Kontorspaketen som de flesta företag använder, alltså mejl, kalender, Teams, dokument och liknande."],["Skript (PowerShell, Bash, Python)","Små program jag skriver som gör saker automatiskt, så att man slipper göra samma sak för hand om och om igen."],["Raspberry Pi och Linux","En liten billig dator stor som en kortlek. Jag har byggt ett eget felsökningsverktyg på en sådan."],["GitHub","En sida där man sparar och delar kod. Mina projekt ligger öppet där."],["AI-verktyg (Claude)","Jag använder AI som hjälp när jag bygger saker, men det är jag som bestämmer vad som ska byggas och som testar att det funkar."]]],D.sv.side.find(s=>s[0]==='SPRÅK'),["UTBILDNING","ed",[["IT-supporttekniker","Jan 2026 – Dec 2026","Campus Mölndal. Yrkesutbildning om datorer, nätverk och hur man hjälper användare"],["Luleå tekniska universitet","2014 – 2017","Kandidatexamen i medie- och kommunikationsvetenskap"]]]],
+h:{profile:"OM MIG",exp:"VAD JAG HAR JOBBAT MED",proj:"SAKER JAG HAR BYGGT",other:"ANNAT"},
+profile:"Jag letar efter ett jobb där jag hjälper människor när datorn, mejlen eller internet krånglar. Det kallas ofta IT-support eller servicedesk. I december 2026 blir jag klar med en utbildning till IT-supporttekniker på Campus Mölndal. Under hösten har jag gjort praktik på företaget Skyltmax/Signmax. Där hjälpte jag de anställda när något inte fungerade, gick igenom att företagets konton och inloggningar var säkra och satte upp ett nytt skydd mot intrång i nätverket. Innan jag började med IT jobbade jag sju år i skolan med barn som behöver extra stöd. Där lärde jag mig att vara lugn och att förklara saker så att alla förstår, och det har jag stor nytta av nu. På fritiden bygger jag egna verktyg som gör det lättare att hitta fel på datorer.",
+jobs:[["Skyltmax / Signmax AB · IT-praktikant","Okt 2026 – Dec 2026",["Jag var den man vände sig till när datorn, programmen eller inloggningen krånglade. Folk skrev till mig i chatten eller så kom jag förbi deras skrivbord.",["Jag gick igenom säkerheten för företagets ca 180 användarkonton.","Jag kollade bland annat att alla loggar in med en extra kod i mobilen och inte bara ett lösenord, och att konton för folk som slutat var borttagna. Det blev en lista med saker att fixa och det mesta är fixat nu. Jag ändrade ingenting utan att IT-ansvarig hade sagt ok först."],["Jag satte upp en ny brandvägg som är i gång sedan 15 december 2026.","En brandvägg är som en dörrvakt för företagets nätverk. Den släpper in det som ska in och stoppar det som inte ska in. Den gamla var gammal och saknade licens, så den behövde bytas ut."],"Jag gick igenom ett 40-tal datorer och kollade att de var kopplade till systemet som håller dem uppdaterade och säkra. Jag skrev också små program som automatiskt kollar om en ny dator är redo att lämnas ut.","Jag testade ett nytt virusskydd på ca 26 datorer innan det skulle ut till hela företaget.","Jag skötte utbildningen som lär de anställda att känna igen bedrägerimejl, och skrev instruktioner så att någon annan kan ta över efter mig."]],["Kannebäcksskolan, Göteborgs Stad · Elevassistent","2019 – nu (tjänstledig 2026)",["Jag stöttade elever med funktionsnedsättningar i anpassad grundskola. Det är ett krävande jobb där ingen dag är den andra lik och man måste kunna läsa av en situation snabbt.",["Jag jobbade med lågaffektivt bemötande.","Det betyder att jag håller mig lugn när en elev blir arg eller ledsen och hjälper hen att landa, i stället för att höja rösten. Lika viktigt är att göra dagen trygg och förutsägbar så att det inte går så långt."],"Jag lärde mig teckenspråk för att kunna prata med elever. Jag är inte flytande, men jag gör mig förstådd.","Jag hjälpte eleverna att ta en sak i taget och förklarade samma sak på flera sätt tills det satt.","Jag planerade och jobbade nära ihop med lärare och kollegor.","Det jag tar med mig därifrån är tålamod, att vara lugn när det är stressigt och att lyssna på vad personen framför mig faktiskt behöver. Det är precis lika viktigt i IT-support."]],["Skytteskolan · Elevresurs","2017",["Jag stöttade elever i skolan och hjälpte dem att ta en sak i taget."]],["Pon Equipment · Receptionist","2016",["Jag tog emot besökare, svarade i telefon och skötte administration."]]],
+proj:[["D.U.B.A.R.","Ett felsökningsverktyg jag har byggt själv","dubar","Ett USB-minne man sätter i en dator som krånglar. På ungefär en minut tar det reda på vad som är fel, något som annars kan ta 20 minuter, och skriver en rapport på vanlig svenska. Det ändrar ingenting på datorn, det bara tittar.",["Man väljer vad som krånglar, till exempel internet, ljud eller skrivare.","Det funkar på Windows, Mac och Linux.","Rapporten säger ärligt vad den inte kunde kolla, i stället för att gissa.","Det behövs inga extra program och man behöver inte vara administratör.","Koden ligger öppet på nätet så att vem som helst kan använda den gratis."]],["D.A.G.A.G.","En liten felsökningslåda jag har byggt själv","dagag","En liten dator (Raspberry Pi) i en låda. Man kopplar in den i nätverksuttaget i väggen och den visar var internet tar stopp. Man kan också koppla den direkt till en dator för att köra D.U.B.A.R. Den ändrar ingenting, den bara tittar.",["Den behöver ingen skärm.","En liten display på lådan visar med bilder och ljud hur det går.","Den skickar ingen information någonstans.","Den testas automatiskt med över 1000 tester varje gång jag ändrar något."]]],
+note:"# Båda är fritidsprojekt. Jag har tagit fram idéerna och bestämt hur de ska funka, byggt dem med hjälp av AI (Claude), granskat koden och testat allt på riktiga datorer.",
+other:[["Film"," · Jag har filmat och klippt film åt bland annat BUP, Mechanic Eye, Massa Media och BAIK, och hållit de tider och krav som fanns."]]};
 const root=document.documentElement,$=id=>document.getElementById(id);
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9åäö]+/g,'-').replace(/^-|-$/g,'').slice(0,28);
 const ex=(sum,body,tag='div')=>`<details><summary>${sum}</summary><div class="more" data-cmd="$ man ${slug(sum.replace(/<[^>]+>/g,''))}">${body}</div></details>`;
@@ -252,7 +262,7 @@ const sideBlock=([t,k,v])=>{let b='';
  if(k==='ed')b=v.map(([n,d,s])=>`<div class="ed"><b>${n}</b><span class="d">${d}</span><br>${s}</div>`).join('');
  return `<h2>${t}</h2>${b}`};
 let allOpen=false;
-function render(){const L=root.lang==='en'?'en':'sv',c=D[L];
+function render(){const L=D[root.lang]?root.lang:'sv',c=D[L];
  $('role').textContent=c.role;$('hint').textContent=c.hint;$('bLight').textContent=c.light;$('bDark').textContent=c.dark;$('dClose').textContent='[ESC] '+c.close;$('bPdf').title=c.pdf;
  $('side').innerHTML=c.side.map(sideBlock).join('');
  $('main').innerHTML=`<h2>${c.h.profile}</h2><p>${c.profile}</p>
@@ -275,7 +285,7 @@ const dlg=$('dlg');
 $('phb').addEventListener('click',()=>{try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}});
 $('dClose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.tagName==='IMG')dlg.close()});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='en'||h==='sv'){root.lang=h;render()}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['sv','en','sv-x-enkel'].includes(h)){root.lang=h;render()}});
 render();
 }
 </script>
